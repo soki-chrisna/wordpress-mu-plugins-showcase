@@ -1,0 +1,7 @@
+{
+    "name": "showcase/elementor-css-validation",
+    "description": "WordPress MU-plugin for reusing Elementor CSS validation records",
+    "require": { "php": ">=7.4" },
+    "require-dev": { "phpunit/phpunit": "^11.5" },
+    "scripts": { "test": "phpunit" }
+}

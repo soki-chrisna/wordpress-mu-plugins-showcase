@@ -1,0 +1,6 @@
+<phpunit bootstrap="tests/bootstrap.php" cacheDirectory=".phpunit.cache" failOnWarning="true">
+    <testsuites>
+        <testsuite name="Unit"><directory>tests/Unit</directory></testsuite>
+        <testsuite name="Integration"><directory>tests/Integration</directory></testsuite>
+    </testsuites>
+</phpunit>
