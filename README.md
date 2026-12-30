@@ -1,6 +1,31 @@
-# Elementor CSS Validation Cache Optimizer
+# WordPress MU-Plugins Showcase
 
-## Reducing redundant Elementor CSS validation for Google Ads traffic using WordPress transients
+Each plugin can be installed independently. The shared PHPUnit suite runs
+without a WordPress installation.
+
+- [Elementor CSS Validation Cache Optimizer](#elementor-css-validation-cache-optimizer)
+- [Root Language Redirect](plugins/root-language-redirect/README.md) routes
+  bare root visits through Polylang using a local IP2Location database.
+- [Elementor reCAPTCHA Loading](plugins/recaptcha-loading/README.md) defers
+  the API request until the form step containing reCAPTCHA is visible.
+
+## Run the showcase tests
+
+Use PHP 8.2, Composer and Node.js 24 from the repository root.
+
+```sh
+composer install
+composer test
+node --test tests/js/recaptcha-loading.test.cjs
+```
+
+PHPUnit exercises request matching, transient reuse and language selection.
+The JavaScript tests simulate form step changes. Each plugin's staging
+instructions cover the checks that need live WordPress integrations.
+
+## Elementor CSS Validation Cache Optimizer
+
+### Reducing redundant Elementor CSS validation for Google Ads traffic using WordPress transients
 
 Two clicks on the same landing page can have different `gclid` values. When a
 validator keys its records by host and raw request URI, the second click can
@@ -22,6 +47,21 @@ per-URL records. The plugin stores one expiring reference per host and campaign.
    A reference is usable only while the source still returns G1.
 4. If the generation changes to G2 or the source expires, the original lookup
    result passes through until a current record becomes available.
+
+### Try the example locally
+
+With PHP 8.2 and Composer, run these commands from the repository root.
+
+```sh
+composer install
+composer test -- --filter SiteGroundAdapterTest
+```
+
+The [integration tests](tests/Integration/SiteGroundAdapterTest.php) check
+the shutdown write for A separately from the lookup for B. The second test
+scenario starts with A's saved records and verifies that B keeps its tracking
+URL and receives no duplicate cache entry. A stale source produces a miss.
+These tests simulate the plugin dependencies and do not measure page speed.
 
 ### Installation and scope
 

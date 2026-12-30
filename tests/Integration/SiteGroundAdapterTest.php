@@ -46,6 +46,32 @@ final class SiteGroundAdapterTest extends TestCase
         self::assertFalse(get_transient($this->key));
     }
 
+    public function testSecondClickReusesOnlyCurrentValidation(): void
+    {
+        define('SiteGround_Optimizer\VERSION', '7.8.7');
+        // Persist only the records left by click A across the request boundary.
+        $source = $this->key;
+        $GLOBALS['records']['showcase_css_ref_' . md5($this->base)] = $source;
+        $GLOBALS['records'][$source] = 'current';
+
+        $uri = '/demo/?utm_source=google&utm_medium=cpc&gclid=B';
+        $_SERVER['REQUEST_URI'] = $uri;
+        $this->key = 'sg_' . md5('www.example.com' . $uri);
+        self::assertSame('current', $this->readDuringHeaders());
+        self::assertSame($uri, $_SERVER['REQUEST_URI']);
+        self::assertArrayNotHasKey($this->key, $GLOBALS['records']);
+        self::assertFalse(get_transient($this->key));
+    }
+
+    public function testPreviousGenerationIsRejectedDuringHeaders(): void
+    {
+        define('SiteGround_Optimizer\VERSION', '7.8.7');
+        $source = 'sg_' . md5($this->base . '&gclid=previous');
+        $GLOBALS['records']['showcase_css_ref_' . md5($this->base)] = $source;
+        $GLOBALS['records'][$source] = 'previous';
+        self::assertFalse($this->readDuringHeaders());
+    }
+
     public function testUnknownVersionBypassesReuse(): void
     {
         define('SiteGround_Optimizer\VERSION', '8.0.0');

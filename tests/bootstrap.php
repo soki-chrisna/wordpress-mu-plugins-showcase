@@ -31,3 +31,4 @@ function set_transient($key, $value, $ttl)
 }
 
 require dirname(__DIR__) . '/plugins/elementor-css-validation.php';
+require dirname(__DIR__) . '/plugins/root-language-redirect.php';
